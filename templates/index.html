@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/board.css') }}">
+    <title> Minesweeper </title>
+
+</head>
+<body>
+    <main id = "game-container">
+    <div>
+        <h1> Welcome to my Minesweeper ! </h1>
+        <p> Are you ready ? </p>
+    </div>
+    
+    <div>
+        <h2> Difficulty </h2>
+        <div id = "game-info">
+            <h2 id = "mine_count">10 mines on the board</h2>  
+            <h2 id = "time"> Time 0 : 00 </h2>
+            <h2 id="flags-remaining">Flags: 0</h2>
+        </div>
+        <p id = "victory"> In game </p>
+        <button type = "button" class = "difficulty" id = "easy"> Easy </button>
+        <button type = "button" class = "difficulty" id = "medium"> Medium </button>
+        <button type = "button" class = "difficulty" id = "hard"> Hard </button>
+    </div>
+    <div id = "board">
+        <button type = "button" class = "cell" id = "cell-0"> Cell 0 </button>
+        <button type = "button" class = "cell" id = "cell-1"> Cell 1 </button>
+        <button type = "button" class = "cell" id = "cell-2"> Cell 2 </button>
+        <button type = "button" class = "cell" id = "cell-3"> Cell 3 </button>
+        <button type = "button" class = "cell" id = "cell-4"> Cell 4 </button>
+        <button type = "button" class = "cell" id = "cell-5"> Cell 5 </button>
+        <button type = "button" class = "cell" id = "cell-6"> Cell 6 </button>
+        <button type = "button" class = "cell" id = "cell-7"> Cell 7 </button>
+        <button type = "button" class = "cell" id = "cell-8"> Cell 8 </button>
+        <button type = "button" class = "cell" id = "cell-9"> Cell 9 </button>
+    </div>
+    </main>
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
