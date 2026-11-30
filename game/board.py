@@ -11,7 +11,7 @@ class Board:
         self.width = width # On definit la largeur pour qu'elle soit utilisable dans tout le code.
         self.height = height # Idem pour la hauteur.
         self.mine_count = mine_count # Et pour le nombre de mines
-        self.grid = [[Cell() for _ in range(self.width)] for _ in range(self.height)] # On creer un tableau 2D de listes. Il a la largeur du plateau et sa hauteur. (il y a donc hauteur liste de largeur éléments). Chaque element est une cellule qui est automatiquement minée
+        self.grid = [[Cell() for _ in range(self.width)] for _ in range(self.height)] # On creer un tableau 2D de listes. Il a la largeur du plateau et sa hauteur. (il y a donc hauteur liste de largeur éléments). Chaque element est une cellule qui n'est pas minée.
 
     def place_mines(self):
         mines_coor = [] # On stocke les coordonées des mines.
@@ -31,11 +31,19 @@ class Board:
         """
         Gets the surrounding cells
         """
-        neighbors = []
-        cells = []
+        neighbors = [] # Contient les objets Cell et ses méthodes + ses attributs des cellules voisines
+        cells = [] # Contient les coordonées des cellules voisines.
         if not ((0 <= row < self.height) and (0 <= col < self.width)):
             raise ValueError("row or column out of range") 
-
+"""
+La ligne d'au dessus vérifie que la case appartienne au plateau.
+les lignes qui suivent definissent comment parcourir le tableau à partir des coordonnées de la cellule. La cellule n'a pas autant de voisine si elle est dans un coin, sur le bord ou au milieu du plateau.
+exemple : 
+0 0 0 1 1
+1 c 0 1 1
+1 1 0 0 0 
+c est la cellule dont on cherche les coordonées. On commence par la colonne précedente donc coordonées (-1,x) par rapport à la cellule, puis on parcourt la ligne du dessus donc (-1,-1) et apres (-1,0)... au final on parcourt les tuple deltar et deltac qui sont deux tuple qui calculent automatiquement quelles sont les coordonnées des cellules voisines par rapport a la cellule de coordonnées (row, col).
+"""
         if row == 0:
             deltar = (0,1)
         elif row == self.height - 1:
