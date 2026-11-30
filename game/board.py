@@ -75,12 +75,12 @@ c est la cellule dont on cherche les coordonées. On commence par la colonne pr�
         Calculates the number of mines surrounding
         """  
         count = 0
-        neighbors, _ = self.get_neighbors(row,col)
+        neighbors, _ = self.get_neighbors(row,col) # get_neighbors() renvoie deux listes je n'ai besoin que de la première pour savoir si c'est une mine, j'appelle donc la deuxième _
         for i in neighbors:
            if i.is_mine:
-                count += 1
-        current = self.grid[row][col]
-        current.neighbor_mines = count
+                count += 1 # Je rajoute une mine voisine si la cellule voisine que j'étudie possède une mine.
+        current = self.grid[row][col] # J'accède à l'objet Cell pour pouvoir le modifier
+        current.neighbor_mines = count # C'est ici que j'actualise le 0 a priori immutable de la classe Cell.
     
     def calculate_all_neighbors(self)-> None:
         """
@@ -88,12 +88,10 @@ c est la cellule dont on cherche les coordonées. On commence par la colonne pr�
         """
         for i in range(self.height):
             for j in range(self.width):
-                self.calculate_neighbors(i,j)
+                self.calculate_neighbors(i,j) # Pour chaque cellule je calcule le nombre de mines voisines.
 
     def is_possible(self, row : int, col : int) -> bool:
         """
         Returns if the cell belongs to the board
         """
-        return (0 <= row < self.height) and (0 <= col < self.width)
-b = Board(10, 10, 5)
-b.get_neighbors(5,5)
+        return (0 <= row < self.height) and (0 <= col < self.width) # Calcule si la cellule appartient au plateau. Utile pour d'autres modules.
