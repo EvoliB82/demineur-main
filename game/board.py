@@ -1,25 +1,28 @@
-from .cell import Cell
-from random import randint
+"""
+Ici dans board.py, je crée a nouveau une classe, la classe Board. Cet objet gère uniquement le plateau, c'est a dire qu'il contient les cases et leurs valeurs. On l'appelle ainsi : Board(w,h,m_c). w correspond à la largeur du plateau, soit le nombre de colonnes. h correspond à la hauteur du plateau, c'est à dire au nombre de colonnes di plateau. Enfin m_c correspond au nombre de mines présentes sur le plateau. 
+"""
+from .cell import Cell # Ici on va simplement utiliser la classe Cell() pour creer nos cases en fonction du nombre demandé et le nombre de mines. 
+from random import randint # Pour plasser améatoirement les mines sur les cases
 class Board:
     def __init__(self, width : int, height : int, mine_count : int = 0) -> None:
         """
         Initializes the board
         """
-        self.width = width
-        self.height = height
-        self.mine_count = mine_count
-        self.grid = [[Cell() for _ in range(self.width)] for _ in range(self.height)]
+        self.width = width # On definit la largeur pour qu'elle soit utilisable dans tout le code.
+        self.height = height # Idem pour la hauteur.
+        self.mine_count = mine_count # Et pour le nombre de mines
+        self.grid = [[Cell() for _ in range(self.width)] for _ in range(self.height)] # On creer un tableau 2D de listes. Il a la largeur du plateau et sa hauteur. (il y a donc hauteur liste de largeur éléments). Chaque element est une cellule qui est automatiquement minée
 
     def place_mines(self):
-        mines_coor = []
+        mines_coor = [] # On stocke les coordonées des mines.
         for _ in range(self.mine_count):
             j,i = randint(0, self.width - 1), randint(0, self.height - 1)
-            coordinates = (i,j)
-            while coordinates in mines_coor:
+            coordinates = (i,j) # On prend des corrdonnees aléatoires.
+            while coordinates in mines_coor: # Si elle est deja minée on la rechoisit aléatoirement
                 j,i = randint(0, self.width - 1), randint(0, self.height - 1)
                 coordinates = (i,j)
             mines_coor.append(coordinates)
-            self.grid[i][j].is_mine = True
+            self.grid[i][j].is_mine = True # On mine la case
 
 
    
