@@ -63,8 +63,8 @@ c est la cellule dont on cherche les coordonées. On commence par la colonne pr�
             for j in deltac:
                 if current and j == 0:
                     continue
-                neighbors.append(self.grid[row + i][col + j])
-                cells.append((row + i, col + j))
+                neighbors.append(self.grid[row + i][col + j]) # On rajoute les éléments Cell
+                cells.append((row + i, col + j)) # On rajoute les coordonées
         return neighbors, cells
 
 
