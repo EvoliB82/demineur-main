@@ -1,3 +1,6 @@
+"""
+Ici je me charge de gérer la partie du jeu, je définis les règles et les conditions de victoire. J'y cree une troisieme classe Game qui s'appelle avec la difficulté easy medium ou hard, les trois difficultés du jeu.
+""" 
 from .board import Board
 
 class Game():
@@ -6,19 +9,19 @@ class Game():
         Starts the game
         """
         if difficulty == "easy":
-            self.board = Board(10,10,10)
+            self.board = Board(10,10,10) # 10x10 10 mines
         elif difficulty == "medium":
-            self.board = Board(15,15,20)
+            self.board = Board(15,15,20) # 15x15 20 mines
         elif difficulty == "hard":
-            self.board = Board(40, 15, 40)
+            self.board = Board(40, 15, 40) # 40 x 15 40 mines
         else:
              raise ValueError("Difficulty not defined")
-        self.game_over = False
-        self.won = False
+        self.game_over = False # Partie en cours 
+        self.won = False # Pas encore gagné
         self.difficulty = difficulty
-        self.board.place_mines()
-        self.board.calculate_all_neighbors()
-        self.flag_count = 0
+        self.board.place_mines() # J'appelle la méthode de la classe Board qui pose les mines aléatoirement.
+        self.board.calculate_all_neighbors() # Pareil mais je calcule le nombre de mines voisines de chaque cellule
+        self.flag_count = 0 # Aucun drapeaux placés
     
     def reveal_area(self, row : int, col : int) -> None:
         """
