@@ -57,21 +57,21 @@ class Game():
         """
         Checks if the player won placing flags on all the mine cells
         """
-        flag_coor = []
-        mine_coor = []
+        flag_coor = [] # Coordonées des drapeaux
+        mine_coor = [] # Coordonnées des mines
         for i in range(self.board.height):
             for j in range(self.board.width):
                 if self.board.grid[i][j].is_flagged:
-                    flag_coor.append((i, j))
+                    flag_coor.append((i, j)) # J'actualise les coordonnées des drapeaux.
                 if self.board.grid[i][j].is_mine:
-                    mine_coor.append((i, j))
-        if len(flag_coor) == self.board.mine_count:
-            mine_coor_bis = mine_coor.copy()
+                    mine_coor.append((i, j)) # J'actualise les coordonnées des mines.
+        if len(flag_coor) == self.board.mine_count: # Tout les drapeaux doivent être placés
+            mine_coor_bis = mine_coor.copy() # Je copie la liste
             for i in flag_coor:
                 for j in mine_coor_bis:
                     if i == j:
-                        mine_coor_bis.remove(j)
-            if len(mine_coor_bis) == 0:
+                        mine_coor_bis.remove(j) # Je retire les coordonnées communes aux deux listes
+            if len(mine_coor_bis) == 0: Si les deux listes contenanient les mêmes coordonnées le joueur gagne.
                 self.game_over = True
                 self.won = True
                 self.finish()
@@ -84,14 +84,14 @@ class Game():
         if not (self.game_over) and self.board.is_possible(row, col):
             current = self.board.grid[row][col]
             if not(current.is_revealed or current.is_flagged):
-                if current.is_mine:
+                if current.is_mine: # Si le joueur révèle une mine il perd
                     current.reveal()
                     self.game_over = True
                     self.won = False
                     self.finish()
-                else:
+                else: # Sinon on révèle toutes les cases
                     self.reveal_area(row,col)
-                    self.victory()
+                    self.victory() # Et on vérifie si le joueur n'a pas gagné
 
     
     def toggle_flag(self, row : int, col : int) -> None:
@@ -101,14 +101,14 @@ class Game():
         if self.board.is_possible(row, col):
             current = self.board.grid[row][col]
             if not (self.game_over) and not (current.is_revealed):
-                if current.is_flagged:
+                if current.is_flagged: # S'il y avait déjà un drapeau on le retire et on retire 1 au nombre de drapeaux posés
                     current.toggle_flag()
                     self.flag_count -= 1
-                else:
+                else: # Sinon on vérifie qu'il y ait moins de drapeaux que de mines et on pose le drapeau dans ce cas
                     if self.flag_count < self.board.mine_count:
                         current.toggle_flag()
-                        self.flag_count += 1
-                        self.flag_victory()
+                        self.flag_count += 1 # On incrémente le nombre de drapeaux.
+                        self.flag_victory() # On teste si on a déclenché une victoire
 
 
 
@@ -120,14 +120,14 @@ class Game():
         for i in range(self.board.height):
             for j in range(self.board.width):
                 if not (self.board.grid[i][j].is_revealed):
-                    self.board.grid[i][j].reveal()
+                    self.board.grid[i][j].reveal() # Je révèle toutes les cellules en fin de partie.
 
     def finish(self) -> None:
         """
         Clears the board when the game is finsihed
         """
         if self.game_over:
-            self.reveal_all()
+            self.reveal_all() # Si on déclenche la fin de la partie on révèle toutes les cellules
 
                 
 
