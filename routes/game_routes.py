@@ -1,10 +1,13 @@
+"""
+Ce module n'utilise pas de classes, mais le module Flask qui permet à Python de creer un serveur local avec lequel l'interface Web communique. C'est grace à lui qu l'on fait le pont entre backend (logique avec Python) et frontend (affichage via l'interface Web : HTML, CSS, JS)
+"""
 from flask import Blueprint, current_app, jsonify, request, render_template
 from game.game import Game
 
-game_bp = Blueprint("game", __name__)
+game_bp = Blueprint("game", __name__) # Je crée le pont
 
 def get_game(): 
-    return current_app.config["GAME"]
+    return current_app.config["GAME"] # Je récupère le jeu depuis app.py, qui gère le démarrage du serveur et les nouvelles parties
 
 
 @game_bp.route("/hello")
