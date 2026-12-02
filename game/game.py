@@ -27,27 +27,28 @@ class Game():
         """
         Reveals all the neighbor mines that doesn't have any mines
         """
-        current = self.board.grid[row][col]
-        if current.is_revealed or current.is_flagged:
+        current = self.board.grid[row][col] # Je récupère les propriétés de la cellule.
+        if current.is_revealed or current.is_flagged: # Je vérifie que je n'essaie pas de révéler une cellule révélée ou "flaggée" 
             return None
-        current.reveal()
-        if current.neighbor_mines == 0:
+        current.reveal() # Sinon je la révèle 
+        if current.neighbor_mines == 0: # Je vais révéler toutes les cellules non minées environnantes.
             neighbors, cells = self.board.get_neighbors(row, col)
-            for cell, (r,c) in zip(neighbors, cells):
-                if self.board.is_possible(r,c):
-                    self.reveal_area(r,c)
+            for cell, (r,c) in zip(neighbors, cells): # J'appelle get_neighbors de chaque cellule voisine
+                if self.board.is_possible(r,c): # Si la cellule est sur le plateau
+                    self.reveal_area(r,c) # Je révèle les cellules autour de cette cellule. 
+# Et ainsi de suite jusqu'à ce que toutes les cellules ainsi révélables soient révélées
     
     def victory(self) -> None:
         """
         Checks if the player won revealing all the non-mine cells
         """
-        ok = 0
-        maxi = (self.board.width* self.board.height) - self.board.mine_count
+        ok = 0 # Nombre de cellules révélées
+        maxi = (self.board.width* self.board.height) - self.board.mine_count # Nombre de cellules révélables
         for i in range(self.board.height):
             for j in range(self.board.width):
-                if not (self.board.grid[i][j].is_mine) and self.board.grid[i][j].is_revealed:
-                    ok += 1
-        if ok == maxi:
+                if not (self.board.grid[i][j].is_mine) and self.board.grid[i][j].is_revealed: 
+                    ok += 1 # Je balaie le plateau et compte le nombre de cases révélées
+        if ok == maxi: Le joueur gagne si toutes les cellules non minées sont révélées
             self.won = True
             self.game_over = True
             self.finish()
