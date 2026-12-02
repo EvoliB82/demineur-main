@@ -7,15 +7,10 @@ from game.game import Game
 game_bp = Blueprint("game", __name__) # Je crée le pont
 
 def get_game(): 
-    return current_app.config["GAME"] # Je récupère le jeu depuis app.py, qui gère le démarrage du serveur et les nouvelles parties
+    return current_app.config["GAME"] # Je récupère la partie créée
 
 
-@game_bp.route("/hello")
-def hello():
-    print("Hello")
-    return f"Hello difficulty : {get_game().difficulty}"
-
-@game_bp.route("/reveal", methods=["POST"])
+@game_bp.route("/reveal", methods=["POST"]) # Je crée un route reveal
 def reveal():
     data = request.get_json()
     r = data["row"]
